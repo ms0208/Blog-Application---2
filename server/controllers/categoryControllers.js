@@ -1,0 +1,31 @@
+import categoryModel from '../models/categorymodel.js';
+class CategoryController {
+    static getAllCategories = async (req, res) => {
+        try {
+            const fetchAllCategories = await categoryModel.find({});
+            return res.status(200).json(fetchAllCategories);
+        } catch (error) {
+            return res.status(400).json({ message: error.message });
+        }
+    };
+    static addNewCategory = async (req, res) => {
+        const { title } = req.body;
+        try {
+            if (title) {
+                const newCategory = new categoryModel({
+                    title,
+                });
+                const saveCategory = await newCategory.save();
+                if (saveCategory) {
+                    return res.status(200).json({ message: "Category Added Successfully" });
+                }
+            } else {
+                return res.status(400).json({ message: "All Fields are required" });
+            }
+        } catch (error) {
+            return res.status(400).json({ message: error.message });
+        }
+    };
+}
+
+export default CategoryController;
